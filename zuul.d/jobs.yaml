@@ -25,20 +25,6 @@
         - manila
 
 - job:
-    name: manila-s2i-content-provider
-    parent: s2i-openstack-container-content-provider
-    description: |
-      Build s2i manila service images for manila-s2i tempest jobs.
-    required-projects:
-      - name: openstack-k8s-operators/s2i-openstack-containers
-        override-checkout: main
-    vars:
-      s2i_ci_images:
-        - manila/manila-api
-        - manila/manila-scheduler
-        - manila/manila-share
-
-- job:
     name: manila-s2i-test-cephfs
     parent: s2i-test-base-ceph
     description: |
