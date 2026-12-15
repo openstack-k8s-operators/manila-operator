@@ -391,10 +391,18 @@ var _ = Describe("Manila controller", func() {
 			th.AssertServiceExists(manilaTest.ManilaServiceInternal)
 		})
 		It("configures DB Purge job", func() {
+			// The Manila CR is created without a dbPurge block, so the
+			// webhook defaults must surface in the CronJob.
 			Eventually(func(g Gomega) {
 				manila := GetManila(manilaTest.Instance)
+				g.Expect(manila.Spec.DBPurge.Age).To(Equal(manilav1.DBPurgeDefaultAge))
+				g.Expect(manila.Spec.DBPurge.Schedule).To(Equal(manilav1.DBPurgeDefaultSchedule))
+
 				cron := GetCronJob(manilaTest.DBPurgeCronJob)
-				g.Expect(cron.Spec.Schedule).To(Equal(manila.Spec.DBPurge.Schedule))
+				g.Expect(cron.Spec.Schedule).To(Equal(manilav1.DBPurgeDefaultSchedule))
+				g.Expect(cron.Spec.JobTemplate.Spec.Template.Spec.Containers[0].Args).
+					To(ContainElement(ContainSubstring(
+						fmt.Sprintf("db purge %d", manilav1.DBPurgeDefaultAge))))
 			}, timeout, interval).Should(Succeed())
 		})
 		It("update DB Purge job", func() {
@@ -405,9 +413,21 @@ var _ = Describe("Manila controller", func() {
 			}, timeout, interval).Should(Succeed())
 
 			Eventually(func(g Gomega) {
-				manila := GetManila(manilaTest.Instance)
 				cron := GetCronJob(manilaTest.DBPurgeCronJob)
-				g.Expect(cron.Spec.Schedule).To(Equal(manila.Spec.DBPurge.Schedule))
+				g.Expect(cron.Spec.Schedule).To(Equal("*/30 * * * *"))
+			}, timeout, interval).Should(Succeed())
+		})
+		It("update DB Purge job age", func() {
+			Eventually(func(g Gomega) {
+				manila := GetManila(manilaTest.Instance)
+				manila.Spec.DBPurge.Age = 14
+				g.Expect(k8sClient.Update(ctx, manila)).To(Succeed())
+			}, timeout, interval).Should(Succeed())
+
+			Eventually(func(g Gomega) {
+				cron := GetCronJob(manilaTest.DBPurgeCronJob)
+				g.Expect(cron.Spec.JobTemplate.Spec.Template.Spec.Containers[0].Args).
+					To(ContainElement(ContainSubstring("db purge 14")))
 			}, timeout, interval).Should(Succeed())
 		})
 
