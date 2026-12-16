@@ -20,12 +20,9 @@ package v1beta1
 import (
 	"context"
 	"errors"
-	"fmt"
 
-	"k8s.io/apimachinery/pkg/runtime"
 	ctrl "sigs.k8s.io/controller-runtime"
 	logf "sigs.k8s.io/controller-runtime/pkg/log"
-	"sigs.k8s.io/controller-runtime/pkg/webhook"
 	"sigs.k8s.io/controller-runtime/pkg/webhook/admission"
 
 	manilav1beta1 "github.com/openstack-k8s-operators/manila-operator/api/v1beta1"
@@ -42,7 +39,7 @@ var manilalog = logf.Log.WithName("manila-resource")
 
 // SetupManilaWebhookWithManager registers the webhook for Manila in the manager.
 func SetupManilaWebhookWithManager(mgr ctrl.Manager) error {
-	return ctrl.NewWebhookManagedBy(mgr).For(&manilav1beta1.Manila{}).
+	return ctrl.NewWebhookManagedBy(mgr, &manilav1beta1.Manila{}).
 		WithValidator(&ManilaCustomValidator{}).
 		WithDefaulter(&ManilaCustomDefaulter{}).
 		Complete()
@@ -59,15 +56,10 @@ type ManilaCustomDefaulter struct {
 	// TODO(user): Add more fields as needed for defaulting
 }
 
-var _ webhook.CustomDefaulter = &ManilaCustomDefaulter{}
+var _ admission.Defaulter[*manilav1beta1.Manila] = &ManilaCustomDefaulter{}
 
 // Default implements webhook.CustomDefaulter so a webhook will be registered for the Kind Manila.
-func (d *ManilaCustomDefaulter) Default(_ context.Context, obj runtime.Object) error {
-	manila, ok := obj.(*manilav1beta1.Manila)
-
-	if !ok {
-		return fmt.Errorf("expected an Manila object but got %T: %w", obj, ErrInvalidObjectType)
-	}
+func (d *ManilaCustomDefaulter) Default(_ context.Context, manila *manilav1beta1.Manila) error {
 	manilalog.Info("Defaulting for Manila", "name", manila.GetName())
 
 	// Call the Default method on the Manila type
@@ -90,36 +82,24 @@ type ManilaCustomValidator struct {
 	// TODO(user): Add more fields as needed for validation
 }
 
-var _ webhook.CustomValidator = &ManilaCustomValidator{}
+var _ admission.Validator[*manilav1beta1.Manila] = &ManilaCustomValidator{}
 
 // ValidateCreate implements webhook.CustomValidator so a webhook will be registered for the type Manila.
-func (v *ManilaCustomValidator) ValidateCreate(_ context.Context, obj runtime.Object) (admission.Warnings, error) {
-	manila, ok := obj.(*manilav1beta1.Manila)
-	if !ok {
-		return nil, fmt.Errorf("expected a Manila object but got %T: %w", obj, ErrInvalidObjectType)
-	}
+func (v *ManilaCustomValidator) ValidateCreate(_ context.Context, manila *manilav1beta1.Manila) (admission.Warnings, error) {
 	manilalog.Info("Validation for Manila upon creation", "name", manila.GetName())
 
 	return manila.ValidateCreate()
 }
 
 // ValidateUpdate implements webhook.CustomValidator so a webhook will be registered for the type Manila.
-func (v *ManilaCustomValidator) ValidateUpdate(_ context.Context, oldObj, newObj runtime.Object) (admission.Warnings, error) {
-	manila, ok := newObj.(*manilav1beta1.Manila)
-	if !ok {
-		return nil, fmt.Errorf("expected a Manila object for the newObj but got %T: %w", newObj, ErrInvalidObjectType)
-	}
+func (v *ManilaCustomValidator) ValidateUpdate(_ context.Context, oldObj, manila *manilav1beta1.Manila) (admission.Warnings, error) {
 	manilalog.Info("Validation for Manila upon update", "name", manila.GetName())
 
 	return manila.ValidateUpdate(oldObj)
 }
 
 // ValidateDelete implements webhook.CustomValidator so a webhook will be registered for the type Manila.
-func (v *ManilaCustomValidator) ValidateDelete(_ context.Context, obj runtime.Object) (admission.Warnings, error) {
-	manila, ok := obj.(*manilav1beta1.Manila)
-	if !ok {
-		return nil, fmt.Errorf("expected a Manila object but got %T: %w", obj, ErrInvalidObjectType)
-	}
+func (v *ManilaCustomValidator) ValidateDelete(_ context.Context, manila *manilav1beta1.Manila) (admission.Warnings, error) {
 	manilalog.Info("Validation for Manila upon deletion", "name", manila.GetName())
 
 	return manila.ValidateDelete()
