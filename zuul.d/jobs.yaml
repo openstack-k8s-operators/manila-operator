@@ -89,7 +89,6 @@
     vars:
       s2i_manila_share_backends: ['share1']
       cifmw_block_device_size: 15G
-      cifmw_cephadm_nfsv3: true
       cifmw_ceph_daemons_layout:
         rgw_enabled: false
         dashboard_enabled: false
@@ -143,6 +142,6 @@
           share.enable_ip_rules_for_protocols 'nfs'
           share.enable_protocols 'nfs'
           share.override_ip_for_nfs_access 192.168.122.0/24
-          share.nfs_versions '3,4.1,4.2'
+          share.nfs_versions '4.1,4.2'
           share.run_share_group_tests False
       cifmw_test_operator_timeout: 5400
