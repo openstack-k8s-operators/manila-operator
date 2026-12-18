@@ -4,17 +4,20 @@
     name: manila-operator-s2i-testing
     github-check:
       jobs:
-        - manila-s2i-content-provider
+        - openstack-s2i-content-provider:
+            vars: &openstack_s2i_content_provider_vars
+              cifmw_install_yamls_sdk_version: v1.41.1
+              s2i_ci_images:
+                - manila/manila-api
+                - manila/manila-scheduler
+                - manila/manila-share
         - manila-s2i-test-cephfs:
             dependencies: &manila_s2i_operator_test_dependencies
-              - openstack-k8s-operators-content-provider
-              - manila-s2i-content-provider
+              - openstack-s2i-content-provider
     github-experimental-trigger:
       jobs:
-        - manila-s2i-content-provider
-        - openstack-k8s-operators-content-provider:
-            vars:
-              cifmw_install_yamls_sdk_version: v1.41.1
+        - openstack-s2i-content-provider:
+            vars: *openstack_s2i_content_provider_vars
         - manila-s2i-test-nfsganesha:
             dependencies: *manila_s2i_operator_test_dependencies
 
@@ -40,9 +43,9 @@
       - manila-operator-s2i-testing
     github-check:
       jobs:
-        - openstack-k8s-operators-content-provider:
+        - openstack-s2i-content-provider:
             vars:
               cifmw_install_yamls_sdk_version: v1.41.1
         - manila-operator-kuttl:
             dependencies:
-              - openstack-k8s-operators-content-provider
+              - openstack-s2i-content-provider
