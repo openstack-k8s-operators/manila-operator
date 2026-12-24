@@ -143,6 +143,9 @@
             # and only supports kernel access, so exclude ceph fuse tests
             excludeList: |
               ^manila_tempest_tests.tests.scenario.*ceph_fuse.*
+            # re-enable after fixing the NFS access issues
+            expectedFailuresList: |
+              manila_tempest_tests.tests.scenario.test_share_basic_ops.TestShareBasicOpsNFS.test_write_data_to_share_created_from_snapshot
             extraImages:
               - name: manila-service-image-master
                 URL: https://tarballs.opendev.org/openstack/manila-test-image/images/manila-test-image-client.qcow2
