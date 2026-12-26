@@ -6,13 +6,13 @@ require (
 	github.com/go-logr/logr v1.4.4
 	github.com/onsi/ginkgo/v2 v2.37.0
 	github.com/onsi/gomega v1.45.0
-	github.com/openstack-k8s-operators/infra-operator/apis v0.6.1-0.20261214164612-350b9d73dab1
-	github.com/openstack-k8s-operators/keystone-operator/api v0.6.1-0.20261213161056-ddd3adeeaa41
+	github.com/openstack-k8s-operators/infra-operator/apis v0.6.1-0.20261221134812-893874419e53
+	github.com/openstack-k8s-operators/keystone-operator/api v0.6.1-0.20261221135251-547696135820
 	github.com/openstack-k8s-operators/lib-common/modules/common v0.6.1-0.20261218142211-5578b846c5aa
 	github.com/openstack-k8s-operators/lib-common/modules/storage v0.6.1-0.20261218142211-5578b846c5aa
 	github.com/openstack-k8s-operators/lib-common/modules/test v0.6.1-0.20261218142211-5578b846c5aa
 	github.com/openstack-k8s-operators/manila-operator/api v0.0.0-00010101000000-000000000000
-	github.com/openstack-k8s-operators/mariadb-operator/api v0.6.1-0.20261218122541-a29ceb251d9d
+	github.com/openstack-k8s-operators/mariadb-operator/api v0.6.1-0.20261221134809-db1260be1063
 	gopkg.in/ini.v1 v1.68.0
 	k8s.io/api v0.33.13
 	k8s.io/apimachinery v0.33.13
@@ -56,7 +56,7 @@ require (
 	github.com/modern-go/reflect2 v1.0.3-0.20250322232337-35a7c28c31ee // indirect
 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
 	github.com/openshift/api v3.9.0+incompatible // indirect
-	github.com/openstack-k8s-operators/lib-common/modules/openstack v0.6.1-0.20261207152910-009c9c508f8b // indirect
+	github.com/openstack-k8s-operators/lib-common/modules/openstack v0.6.1-0.20261218142211-5578b846c5aa // indirect
 	github.com/pkg/errors v0.9.1 // indirect
 	github.com/prometheus/client_golang v1.22.0 // indirect
 	github.com/prometheus/client_model v0.6.2 // indirect
